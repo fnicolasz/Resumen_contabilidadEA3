@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajustes Contables · Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+  :root {
+    --azul-oscuro:  #0D2137;
+    --azul-medio:   #1A3A5C;
+    --azul-acento:  #1D6FA4;
+    --verde:        #117A5C;
+    --verde-claro:  #E6F4EF;
+    --rojo:         #B22222;
+    --rojo-claro:   #FDF0F0;
+    --amarillo:     #C67E00;
+    --amarillo-claro:#FFF8E7;
+    --gris-fondo:   #F5F7FA;
+    --gris-linea:   #D0D7E0;
+    --blanco:       #FFFFFF;
+    --texto:        #1A2332;
+    --texto-suave:  #4A5568;
+    --debe:         #B22222;
+    --haber:        #117A5C;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--gris-fondo);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* ══════════════════════ HEADER ══════════════════════ */
+  .site-header {
+    background: var(--azul-oscuro);
+    color: #fff;
+    padding: 20px 32px 18px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    border-bottom: 3px solid var(--azul-acento);
+  }
+  .site-header .badge {
+    background: var(--azul-acento);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: inline-block;
+  }
+  .site-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .site-header p {
+    font-size: 13px;
+    color: #8BAFC8;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .header-meta {
+    margin-left: auto;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #8BAFC8;
+    line-height: 1.8;
+  }
+
+  /* ══════════════════════ TABS ══════════════════════ */
+  .tab-bar {
+    background: var(--azul-medio);
+    display: flex;
+    padding: 0 24px;
+    gap: 2px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: #8BAFC8;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 20px 12px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+    letter-spacing: 0.2px;
+  }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active {
+    color: #fff;
+    border-bottom-color: var(--azul-acento);
+    background: rgba(29,111,164,.15);
+  }
+  .tab-icon { margin-right: 6px; }
+
+  /* ══════════════════════ CONTENT ══════════════════════ */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .page-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  /* ══════════════════════ TOPIC HEADER ══════════════════════ */
+  .topic-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .topic-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .icon-iva    { background: #E8F0FB; }
+  .icon-ppm    { background: #E6F4EF; }
+  .icon-edi    { background: #FFF8E7; }
+  .icon-arr    { background: #FDF0F0; }
+  .icon-exam   { background: #F0E6FF; }
+
+  .topic-title { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+  .topic-subtitle { font-size: 14px; color: var(--texto-suave); margin-top: 5px; font-weight: 400; }
+  .topic-law {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--azul-oscuro);
+    color: #8BAFC8;
+    padding: 3px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  /* ══════════════════════ CARDS ══════════════════════ */
+  .card {
+    background: var(--blanco);
+    border-radius: 10px;
+    border: 1px solid var(--gris-linea);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .pill-blue   { background: #E8F0FB; color: var(--azul-acento); }
+  .pill-green  { background: var(--verde-claro); color: var(--verde); }
+  .pill-red    { background: var(--rojo-claro); color: var(--rojo); }
+  .pill-yellow { background: var(--amarillo-claro); color: var(--amarillo); }
+  .pill-purple { background: #F0E6FF; color: #6B21A8; }
+
+  .card p, .card li {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--texto-suave);
+  }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+  .card strong { color: var(--texto); }
+
+  /* ══════════════════════ INFO GRID ══════════════════════ */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) { .info-grid { grid-template-columns: 1fr; } }
+
+  .info-box {
+    background: var(--blanco);
+    border-radius: 8px;
+    padding: 16px 20px;
+    border: 1px solid var(--gris-linea);
+  }
+  .info-box-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .info-box-value {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .info-box-desc { font-size: 12px; color: var(--texto-suave); margin-top: 3px; }
+
+  /* ══════════════════════ ASIENTO CONTABLE ══════════════════════ */
+  .asiento-wrapper { margin-bottom: 20px; }
+  .asiento-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--texto-suave);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .asiento-label .num {
+    background: var(--azul-oscuro);
+    color: #8BAFC8;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 10px;
+  }
+
+  .asiento {
+    background: var(--azul-oscuro);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: var(--mono);
+    border: 1px solid #253D52;
+  }
+  .asiento-header {
+    background: #0A1A28;
+    padding: 10px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    font-size: 10px;
+    color: #8BAFC8;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .asiento-body { padding: 6px 0; }
+  .asiento-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    padding: 7px 20px;
+    align-items: center;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    transition: background .15s;
+  }
+  .asiento-row:hover { background: rgba(255,255,255,.04); }
+  .asiento-row:last-child { border-bottom: none; }
+  .asiento-row .cuenta {
+    color: #E2EDF5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .asiento-row.haber .cuenta { padding-left: 32px; }
+  .asiento-row .debe-col  { color: #FF8585; font-weight: 600; min-width: 110px; text-align: right; }
+  .asiento-row .haber-col { color: #5EC99A; font-weight: 600; min-width: 110px; text-align: right; }
+  .asiento-row .vacio     { color: transparent; min-width: 110px; }
+
+  .asiento-footer {
+    background: #0A1A28;
+    padding: 8px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    font-size: 11px;
+    color: #8BAFC8;
+    border-top: 1px solid #253D52;
+  }
+  .asiento-footer .total-debe  { color: #FF8585; min-width: 110px; text-align: right; font-weight: 700; }
+  .asiento-footer .total-haber { color: #5EC99A; min-width: 110px; text-align: right; font-weight: 700; }
+
+  .asiento-glosa {
+    background: #112030;
+    padding: 10px 20px;
+    font-size: 11px;
+    color: #6A8FA8;
+    font-style: italic;
+    border-top: 1px solid #1E3448;
+  }
+
+  /* ══════════════════════ EXPLANATION ROWS ══════════════════════ */
+  .explain-row {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .explain-debe  { background: var(--rojo-claro); border-left: 3px solid var(--rojo); }
+  .explain-haber { background: var(--verde-claro); border-left: 3px solid var(--verde); }
+  .explain-icon  { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .explain-text strong { display: block; font-size: 12px; letter-spacing: .5px; margin-bottom: 2px; }
+  .explain-debe  .explain-text strong { color: var(--rojo); }
+  .explain-haber .explain-text strong { color: var(--verde); }
+
+  /* ══════════════════════ FORMULA BOX ══════════════════════ */
+  .formula-box {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .formula-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8BAFC8;
+    margin-bottom: 4px;
+  }
+  .formula-expr {
+    font-family: var(--mono);
+    font-size: 18px;
+    color: #fff;
+    font-weight: 600;
+  }
+  .formula-result {
+    margin-left: auto;
+    text-align: right;
+  }
+  .formula-result-label { font-size: 11px; color: #8BAFC8; margin-bottom: 2px; }
+  .formula-result-value { font-family: var(--mono); font-size: 22px; color: #5EC99A; font-weight: 700; }
+
+  /* ══════════════════════ TIMELINE ══════════════════════ */
+  .timeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 20px 0;
+    background: var(--blanco);
+    border: 1px solid var(--gris-linea);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tl-item {
+    flex: 1;
+    padding: 14px 16px;
+    text-align: center;
+    border-right: 1px solid var(--gris-linea);
+    position: relative;
+  }
+  .tl-item:last-child { border-right: none; }
+  .tl-item.active { background: var(--azul-oscuro); }
+  .tl-date { font-family: var(--mono); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .tl-item.active .tl-date { color: #5EC99A; }
+  .tl-desc { font-size: 11px; color: var(--texto-suave); }
+  .tl-item.active .tl-desc { color: #8BAFC8; }
+  .tl-bar { height: 4px; margin-top: 10px; border-radius: 2px; }
+  .bar-devengado { background: var(--rojo); }
+  .bar-diferido  { background: var(--azul-acento); }
+  .bar-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; margin-top: 3px; }
+  .bar-dev-label { color: var(--rojo); }
+  .bar-dif-label { color: var(--azul-acento); }
+
+  /* ══════════════════════ ALERT BOX ══════════════════════ */
+  .alert {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .alert-warning { background: var(--amarillo-claro); border: 1px solid #F0C040; }
+  .alert-info    { background: #E8F0FB; border: 1px solid #90B8D8; }
+  .alert-success { background: var(--verde-claro); border: 1px solid #7BC8A4; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; }
+  .alert-text strong { display: block; font-weight: 700; margin-bottom: 2px; color: var(--texto); }
+  .alert-text { color: var(--texto-suave); }
+
+  /* ══════════════════════ STEP BOX ══════════════════════ */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    color: var(--texto-suave);
+    line-height: 1.65;
+  }
+  .steps li::before {
+    content: counter(step);
+    background: var(--azul-oscuro);
+    color: var(--azul-acento);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ══════════════════════ DIVIDER ══════════════════════ */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gris-linea);
+  }
+
+  /* ══════════════════════ EXAMEN ══════════════════════ */
+  .exam-header-box {
+    background: linear-gradient(135deg, #1A1A3E 0%, #0D2137 100%);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+  .exam-header-box h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .exam-header-box p  { font-size: 14px; color: #8BAFC8; }
+  .exam-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .exam-meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .exam-meta-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #8BAFC8; }
+  .exam-meta-value { font-family: var(--mono); font-size: 16px; color: #5EC99A; font-weight: 700; }
+
+  .exam-progress-bar-wrap { background: rgba(255,255,255,.1); height: 4px; border-radius: 2px; margin-top: 16px; }
+  .exam-progress-bar { height: 4px; border-radius: 2px; background: #5EC99A; transition: width .4s; }
+
+  .question-card {
+    background: var(--blanco);
+    border-radius: 10px;
+    border: 1px solid var(--gris-linea);
+    margin-bottom: 18px;
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .question-card.answered-correct { border-color: #7BC8A4; box-shadow: 0 0 0 2px rgba(123,200,164,.25); }
+  .question-card.answered-wrong   { border-color: #E0A0A0; box-shadow: 0 0 0 2px rgba(224,160,160,.25); }
+
+  .q-header {
+    padding: 14px 20px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--gris-linea);
+  }
+  .q-num {
+    background: var(--azul-oscuro);
+    color: #8BAFC8;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .q-tema {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-text { font-size: 15px; font-weight: 600; color: var(--texto); line-height: 1.5; flex: 1; }
+
+  .q-options { padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--gris-linea);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    font-size: 14px;
+    color: var(--texto-suave);
+    user-select: none;
+  }
+  .q-opt:hover:not(.disabled) { border-color: var(--azul-acento); background: #EDF4FB; }
+  .q-opt.selected-correct { border-color: #117A5C; background: var(--verde-claro); color: var(--texto); }
+  .q-opt.selected-wrong   { border-color: var(--rojo); background: var(--rojo-claro); color: var(--texto); }
+  .q-opt.show-correct     { border-color: #117A5C; background: var(--verde-claro); color: var(--texto); }
+  .q-opt.disabled         { cursor: not-allowed; opacity: .7; }
+  .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gris-fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texto-suave);
+    flex-shrink: 0;
+    transition: background .15s, color .15s;
+  }
+  .selected-correct .opt-letter { background: var(--verde); color: #fff; }
+  .selected-wrong   .opt-letter { background: var(--rojo); color: #fff; }
+  .show-correct     .opt-letter { background: var(--verde); color: #fff; }
+
+  .q-feedback {
+    padding: 10px 20px 14px;
+    font-size: 13px;
+    border-top: 1px solid var(--gris-linea);
+    display: none;
+    line-height: 1.65;
+  }
+  .q-feedback.visible { display: block; }
+  .q-feedback.fb-correct { color: var(--verde); }
+  .q-feedback.fb-wrong   { color: var(--rojo); }
+  .q-feedback strong     { display: block; font-size: 14px; margin-bottom: 4px; }
+  .q-feedback .explanation { color: var(--texto-suave); margin-top: 4px; }
+
+  .exam-result-box {
+    background: var(--azul-oscuro);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 28px;
+    display: none;
+    color: #fff;
+  }
+  .exam-result-box.visible { display: block; }
+  .result-score {
+    font-family: var(--mono);
+    font-size: 64px;
+    font-weight: 700;
+    color: #5EC99A;
+    line-height: 1;
+    margin: 12px 0;
+  }
+  .result-label { font-size: 13px; color: #8BAFC8; letter-spacing: 1px; text-transform: uppercase; }
+  .result-msg   { font-size: 16px; margin-top: 12px; color: #C8E0F0; }
+  .result-detail {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .result-detail div { text-align: center; }
+  .result-detail span { display: block; font-family: var(--mono); font-size: 22px; font-weight: 700; }
+  .result-detail p    { font-size: 12px; color: #8BAFC8; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+  .btn-restart {
+    background: var(--azul-acento);
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    letter-spacing: .5px;
+    transition: background .2s;
+  }
+  .btn-restart:hover { background: #1580B8; }
+
+  /* Nota pedagógica */
+  .nota-ped {
+    background: linear-gradient(90deg, #E8F0FB 0%, #F5F7FA 100%);
+    border-left: 4px solid var(--azul-acento);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--texto-suave);
+    line-height: 1.7;
+  }
+  .nota-ped strong { color: var(--azul-acento); display: block; margin-bottom: 3px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* Cálculo steps */
+  .calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 13px;
+    margin: 14px 0;
+  }
+  .calc-table th {
+    background: var(--azul-oscuro);
+    color: #8BAFC8;
+    padding: 8px 14px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .calc-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--gris-linea);
+    color: var(--texto);
+  }
+  .calc-table tr:last-child td { border-bottom: none; font-weight: 700; }
+  .calc-table .num-col { text-align: right; }
+  .calc-table .green   { color: var(--verde); font-weight: 700; }
+  .calc-table .red-txt { color: var(--rojo); font-weight: 700; }
+  .calc-table tr:hover td { background: var(--gris-fondo); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="badge">Contabilidad · Chile</div>
+    <h1>Ajustes Contables del Ciclo</h1>
+    <p>IVA · PPM · EDI · Arriendo por Adelantado — Cierre al 31 de Diciembre</p>
+  </div>
+  <div class="header-meta">
+    Tasa IVA: 19%<br>
+    Cierre: 31-dic<br>
+    Norma: DL 825 / DL 824
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('iva')">
+    <span class="tab-icon">🧾</span>IVA
+  </button>
+  <button class="tab-btn" onclick="showTab('ppm')">
+    <span class="tab-icon">📊</span>PPM
+  </button>
+  <button class="tab-btn" onclick="showTab('edi')">
+    <span class="tab-icon">⚠️</span>EDI
+  </button>
+  <button class="tab-btn" onclick="showTab('arriendo')">
+    <span class="tab-icon">🏢</span>Arriendo por Adelantado
+  </button>
+  <button class="tab-btn" onclick="showTab('examen')">
+    <span class="tab-icon">📝</span>Examen (20 preguntas)
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  TAB 1 · IVA                                      -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="tab-iva" class="tab-content active">
+<div class="page-wrap">
+
+  <div class="topic-header">
+    <div class="topic-icon-box icon-iva">🧾</div>
+    <div>
+      <div class="topic-title">IVA · Impuesto al Valor Agregado</div>
+      <div class="topic-subtitle">Determinación y registro mensual del impuesto indirecto sobre las ventas</div>
+      <div class="topic-law">DL N° 825 / 1974 · Tasa: 19%</div>
+    </div>
+  </div>
+
+  <div class="nota-ped">
+    <strong>📚 Enfoque Pedagógico</strong>
+    El IVA es un impuesto <strong>indirecto</strong> al consumo. La empresa actúa como <em>agente retenedor</em> del Estado: cobra el impuesto a sus clientes (IVA Débito Fiscal) y recupera el que pagó a sus proveedores (IVA Crédito Fiscal). La diferencia es lo que se entera al SII.
+  </div>
+
+  <!-- Contexto -->
+  <div class="card">
+    <div class="card-title">
+      <span class="pill pill-blue">CONCEPTO</span>
+      ¿Qué es el IVA?
+    </div>
+    <p>El Impuesto al Valor Agregado grava las <strong>ventas de bienes</strong> y la <strong>prestación de servicios</strong> en Chile, con una tasa del <strong>19%</strong> sobre el precio neto de venta. Es un impuesto de <strong>recargo en cascada</strong>, pero con un mecanismo de crédito que evita la doble imposición a nivel empresa.</p>
+    <br>
+    <ul>
+      <li><strong>IVA Débito Fiscal:</strong> IVA cobrado a los clientes en las ventas → <em>pasivo</em> (lo debemos al Fisco)</li>
+      <li><strong>IVA Crédito Fiscal:</strong> IVA pagado a los proveedores en las compras → <em>activo</em> (lo recuperamos del Fisco)</li>
+      <li><strong>IVA por Pagar:</strong> Débito – Crédito cuando el resultado es positivo → se entera al SII hasta el día 12 del mes siguiente</li>
+      <li><strong>Remanente Crédito Fiscal:</strong> Crédito – Débito cuando el resultado es negativo → se arrastra al mes siguiente como activo</li>
+    </ul>
+  </div>
+
+  <!-- Fórmula -->
+  <div class="formula-box">
+    <div>
+      <div class="formula-label">Fórmula mensual</div>
+      <div class="formula-expr">IVA Débito − IVA Crédito = Resultado IVA</div>
+    </div>
+    <div class="formula-result">
+      <div class="formula-result-label">Si Resultado &gt; 0</div>
+      <div class="formula-result-value">IVA POR PAGAR</div>
+    </div>
+  </div>
+
+  <!-- Info Grid -->
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--rojo)">IVA Débito (D)</div>
+      <div class="info-box-value" style="color:var(--rojo)">$2.380.000</div>
+      <div class="info-box-desc">IVA s/Ventas: $12.526.316 × 19%</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--verde)">IVA Crédito (C)</div>
+      <div class="info-box-value" style="color:var(--verde)">$1.140.000</div>
+      <div class="info-box-desc">IVA s/Compras: $6.000.000 × 19%</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--azul-acento)">Ventas Netas</div>
+      <div class="info-box-value" style="color:var(--azul-acento)">$12.526.316</div>
+      <div class="info-box-desc">Base imponible (sin IVA)</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--amarillo)">IVA por Pagar</div>
+      <div class="info-box-value" style="color:var(--amarillo)">$1.240.000</div>
+      <div class="info-box-desc">$2.380.000 − $1.140.000 · A enterar al SII</div>
+    </div>
+  </div>
+
+  <!-- Cálculo detallado -->
+  <div class="card">
+    <div class="card-title"><span class="pill pill-yellow">CÁLCULO PASO A PASO</span> Verificación numérica</div>
+    <table class="calc-table">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Neto</th>
+          <th>IVA 19%</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ventas del mes</td>
+          <td class="num-col">$12.526.316</td>
+          <td class="num-col red-txt">$2.380.000</td>
+          <td class="num-col">$14.906.316</td>
+        </tr>
+        <tr>
+          <td>Compras del mes</td>
+          <td class="num-col">$6.000.000</td>
+          <td class="num-col green">($1.140.000)</td>
+          <td class="num-col">$7.140.000</td>
+        </tr>
+        <tr>
+          <td><strong>IVA por Pagar</strong></td>
+          <td class="num-col">—</td>
+          <td class="num-col" style="color:var(--amarillo); font-weight:700">$1.240.000</td>
+          <td class="num-col">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warning" style="margin-top:12px; margin-bottom:0">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-text"><strong>Verificación:</strong> $2.380.000 − $1.140.000 = $1.240.000 ✓ — Fecha límite de pago: día 12 del mes siguiente.</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Asientos Contables</div>
+
+  <!-- Asiento 1: Reconocimiento IVA Débito (ya implícito en ventas) -->
+  <div class="asiento-wrapper">
+    <div class="asiento-label">
+      <span>Asiento al cierre del período — Reconocimiento de IVA Débito Fiscal (extracto del asiento de ventas)</span>
+      <span class="num">Nº 1</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 Clientes / Caja / Banco</div>
+          <div class="debe-col">14.906.316</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Ingresos por Ventas</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">12.526.316</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 IVA Débito Fiscal</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">2.380.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">14.906.316</span>
+        <span class="total-haber">14.906.316</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Registro de ventas del mes, más IVA 19% (DL 825). IVA Débito queda como pasivo.</div>
+    </div>
+  </div>
+
+  <!-- Explicación Asiento 1 -->
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — Clientes / Caja / Banco</strong>
+      Aumenta el activo: la empresa recibió o tiene derecho a cobrar el precio total, que incluye el IVA trasladado al cliente. $12.526.316 neto + $2.380.000 IVA = $14.906.316.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — Ingresos por Ventas</strong>
+      Solo el monto neto se reconoce como ingreso. El IVA no es ingreso de la empresa, es tributo del consumidor que la empresa retiene.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — IVA Débito Fiscal (Pasivo)</strong>
+      La empresa le debe al Fisco este IVA cobrado. Es una <em>deuda con el SII</em>, por eso va al Haber (aumenta pasivo).
+    </div>
+  </div>
+
+  <!-- Asiento 2: Determinación IVA a Pagar -->
+  <div class="asiento-wrapper" style="margin-top:24px">
+    <div class="asiento-label">
+      <span>Asiento de cierre mensual — Determinación del IVA a Pagar (compensación D vs C)</span>
+      <span class="num">Nº 2</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 IVA Débito Fiscal</div>
+          <div class="debe-col">2.380.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 IVA Crédito Fiscal</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">1.140.000</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 IVA por Pagar (SII)</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">1.240.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">2.380.000</span>
+        <span class="total-haber">2.380.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Determinación del IVA mensual. Se salda el Débito contra el Crédito; la diferencia queda como pasivo "IVA por Pagar" a enterar al SII el día 12 del mes siguiente.</div>
+    </div>
+  </div>
+
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — IVA Débito Fiscal</strong>
+      Se cancela (salda) la cuenta de pasivo IVA Débito: llevamos su saldo a cero cargándola al Debe.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — IVA Crédito Fiscal</strong>
+      Se salda la cuenta de activo IVA Crédito acreditándola. La empresa usa su crédito para reducir lo que debe.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — IVA por Pagar</strong>
+      Nace la obligación definitiva con el SII: $1.240.000. Es un pasivo corriente que vence el día 12.
+    </div>
+  </div>
+
+  <!-- Asiento 3: Pago del IVA -->
+  <div class="asiento-wrapper" style="margin-top:24px">
+    <div class="asiento-label">
+      <span>Asiento de pago al SII — Día 12 del mes siguiente</span>
+      <span class="num">Nº 3</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 IVA por Pagar (SII)</div>
+          <div class="debe-col">1.240.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Banco</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">1.240.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">1.240.000</span>
+        <span class="total-haber">1.240.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Pago de IVA F29 mes anterior, mediante transferencia electrónica al SII. Saldo deuda tributaria queda en $0.</div>
+    </div>
+  </div>
+
+  <div class="alert alert-success" style="margin-top:20px">
+    <span class="alert-icon">✅</span>
+    <div class="alert-text"><strong>Regla de oro:</strong> Las cuentas IVA Débito e IVA Crédito <em>no deben quedar con saldo</em> al cierre del período. Se compensan y el remanente neto queda como "IVA por Pagar" o "Remanente Crédito Fiscal".</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  TAB 2 · PPM                                      -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="tab-ppm" class="tab-content">
+<div class="page-wrap">
+
+  <div class="topic-header">
+    <div class="topic-icon-box icon-ppm">📊</div>
+    <div>
+      <div class="topic-title">PPM · Pagos Provisionales Mensuales</div>
+      <div class="topic-subtitle">Anticipo mensual del Impuesto a la Renta de Primera Categoría</div>
+      <div class="topic-law">Ley de Renta · DL N° 824 / 1974 · Art. 84</div>
+    </div>
+  </div>
+
+  <div class="nota-ped">
+    <strong>📚 Enfoque Pedagógico</strong>
+    El PPM es un <strong>anticipo</strong> del impuesto a la renta anual. Mes a mes la empresa "ahorra" para pagar el impuesto de primera categoría al término del año. Si el PPM acumulado supera el impuesto definitivo, el SII devuelve el excedente. Si es insuficiente, la empresa paga la diferencia en abril del año siguiente.
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill pill-green">CONCEPTO</span> ¿Qué es el PPM?</div>
+    <p>Los Pagos Provisionales Mensuales son <strong>pagos anticipados</strong> del Impuesto a la Renta de Primera Categoría (27% grandes empresas; 25% Pymes acogidas al Art. 14D). Se calcula mensualmente como un <strong>porcentaje de los ingresos brutos efectivos del mes</strong>.</p>
+    <br>
+    <ul>
+      <li><strong>Tasa PPM Pyme (régimen general):</strong> Varía entre 0,25% y 5% según tasa calculada por el SII basada en impuesto del año anterior vs ingresos del año anterior. Para ejercicios pedagógicos se usa frecuentemente <strong>1% o 2%</strong> sobre ingresos brutos.</li>
+      <li><strong>Base de cálculo:</strong> Ingresos brutos del mes (incluye ingresos afectos a primera categoría)</li>
+      <li><strong>Fecha de pago:</strong> Día 12 del mes siguiente (junto con el IVA, en el F29)</li>
+      <li><strong>Cuenta contable:</strong> PPM (Activo Corriente) — porque es un anticipo recuperable</li>
+    </ul>
+  </div>
+
+  <div class="alert alert-info">
+    <span class="alert-icon">💡</span>
+    <div class="alert-text">
+      <strong>¿Por qué es un Activo?</strong>
+      A diferencia del IVA, el PPM <em>no es un gasto</em>: es un anticipo que la empresa podrá imputar al impuesto definitivo de abril. Hasta ese momento, el SII le "debe" ese dinero a la empresa → es un activo (derecho de recuperación).
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--azul-acento)">Ingresos Brutos Mes</div>
+      <div class="info-box-value" style="color:var(--azul-acento)">$12.526.316</div>
+      <div class="info-box-desc">Base de cálculo (monto neto ventas)</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--verde)">Tasa PPM</div>
+      <div class="info-box-value" style="color:var(--verde)">1,0%</div>
+      <div class="info-box-desc">Tasa porcentual del período (ejemplo)</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--amarillo)">PPM a Pagar</div>
+      <div class="info-box-value" style="color:var(--amarillo)">$125.263</div>
+      <div class="info-box-desc">$12.526.316 × 1% = $125.263</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--rojo)">Naturaleza Cuenta</div>
+      <div class="info-box-value" style="color:var(--rojo)">ACTIVO</div>
+      <div class="info-box-desc">Anticipo → Derecho a imputar / recuperar</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill pill-yellow">CÁLCULO</span> Verificación numérica paso a paso</div>
+    <table class="calc-table">
+      <thead>
+        <tr>
+          <th>Paso</th>
+          <th>Detalle</th>
+          <th>Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Ingresos brutos del mes (ventas netas)</td>
+          <td class="num-col">$12.526.316</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Tasa PPM vigente (ejemplo 1%)</td>
+          <td class="num-col">× 1,0%</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>PPM a pagar (redondeado peso más cercano)</strong></td>
+          <td class="num-col green">$125.263</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-divider">Asientos Contables</div>
+
+  <!-- Asiento PPM -->
+  <div class="asiento-wrapper">
+    <div class="asiento-label">
+      <span>Asiento mensual de reconocimiento del PPM — Al momento del pago (día 12)</span>
+      <span class="num">Nº 1</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 PPM (Activo Corriente)</div>
+          <div class="debe-col">125.263</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Banco</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">125.263</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">125.263</span>
+        <span class="total-haber">125.263</span>
+      </div>
+      <div class="asiento-glosa">Glosa: PPM mes junio, tasa 1% s/ingresos brutos $12.526.316. Pagado vía F29 al SII. Se activa como anticipo de impuesto a la renta anual.</div>
+    </div>
+  </div>
+
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — PPM (Activo Corriente)</strong>
+      Nace un activo: la empresa tiene un crédito contra el Fisco por el anticipo pagado. Se acumula mes a mes hasta el cierre del ejercicio anual (31 diciembre).
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — Banco</strong>
+      Sale dinero de la cuenta corriente de la empresa para pagar al SII. Disminuye el activo banco.
+    </div>
+  </div>
+
+  <!-- Asiento cierre PPM vs Impuesto -->
+  <div class="asiento-wrapper" style="margin-top:24px">
+    <div class="asiento-label">
+      <span>Asiento de cierre anual — Imputación PPM acumulado al Impuesto a la Renta (31-dic)</span>
+      <span class="num">Nº 2</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 Gasto Impuesto Renta 1ª Cat.</div>
+          <div class="debe-col">3.200.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 PPM (Activo Corriente)</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">1.503.156</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Impuesto Renta por Pagar</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">1.696.844</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">3.200.000</span>
+        <span class="total-haber">3.200.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Cierre anual. Se registra el gasto por Impuesto Renta 1ª Cat. del ejercicio; se imputan los PPM acumulados ($125.263 × 12 meses = $1.503.156). Diferencia a pagar en abril: $1.696.844.</div>
+    </div>
+  </div>
+
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — Gasto Impuesto Renta</strong>
+      Se reconoce el gasto total del período por concepto del Impuesto de Primera Categoría definitivo calculado sobre la Renta Líquida Imponible.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — PPM (se cancela el activo)</strong>
+      Los PPM pagados mes a mes se imputan: el activo desaparece porque ya "cumplió su función" como anticipo. $125.263 × 12 = $1.503.156.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — Impuesto Renta por Pagar</strong>
+      La diferencia es lo que la empresa debe pagar al SII en abril del año siguiente (Declaración Anual F22). Si los PPM fueran mayores al impuesto, el SII devuelve el excedente.
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  TAB 3 · EDI                                      -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="tab-edi" class="tab-content">
+<div class="page-wrap">
+
+  <div class="topic-header">
+    <div class="topic-icon-box icon-edi">⚠️</div>
+    <div>
+      <div class="topic-title">EDI · Estimación de Deudores Incobrables</div>
+      <div class="topic-subtitle">Ajuste por deterioro de cuentas por cobrar — Principio de Prudencia</div>
+      <div class="topic-law">NIIF 9 / NIC 36 · Principio de Prudencia Contable</div>
+    </div>
+  </div>
+
+  <div class="nota-ped">
+    <strong>📚 Enfoque Pedagógico</strong>
+    La EDI aplica el <strong>Principio de Prudencia</strong>: las pérdidas se reconocen cuando son probables, no cuando ya ocurrieron. En lugar de esperar a que el cliente definitivamente no pague, se <em>estima</em> un porcentaje de las cuentas por cobrar que probablemente no se va a recuperar, y se registra como gasto del período. Esto evita sobrevaluar los activos.
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill pill-yellow">CONCEPTO</span> ¿Qué es la EDI?</div>
+    <p>La <strong>Estimación de Deudores Incobrables</strong> (también llamada <em>Provisión para Cuentas Incobrables</em> o <em>Provisión para Deudas de Cobro Dudoso</em>) es un ajuste contable que reconoce que parte de las cuentas por cobrar probablemente no será recuperada.</p>
+    <br>
+    <ul>
+      <li><strong>Base de cálculo:</strong> Saldo de Cuentas por Cobrar al cierre del período</li>
+      <li><strong>Tasa EDI:</strong> La determina la empresa según su experiencia histórica (frecuente: 1%, 2%, 5%)</li>
+      <li><strong>Cuenta de gasto:</strong> "Gasto por Estimación de Deudores Incobrables" o "Castigo de Deudores" → <em>resultado negativo</em></li>
+      <li><strong>Cuenta de activo contra:</strong> "Provisión EDI" o "(-) Estimación para Deudores Incobrables" → cuenta <em>complementaria de activo</em> (reduce CxC)</li>
+      <li><strong>Efecto en balance:</strong> Las Cuentas por Cobrar se presentan a su valor neto realizable</li>
+    </ul>
+  </div>
+
+  <div class="alert alert-warning">
+    <span class="alert-icon">🔑</span>
+    <div class="alert-text">
+      <strong>Cuenta Complementaria de Activo:</strong> La "Provisión EDI" NO es un pasivo. Es una cuenta de naturaleza acreedora que se <em>resta</em> del activo Cuentas por Cobrar para mostrar el valor recuperable real. Siempre va con saldo acreedor (Haber).
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--azul-acento)">Cuentas por Cobrar</div>
+      <div class="info-box-value" style="color:var(--azul-acento)">$8.500.000</div>
+      <div class="info-box-desc">Saldo bruto al 31 de diciembre</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--amarillo)">Tasa EDI</div>
+      <div class="info-box-value" style="color:var(--amarillo)">2,0%</div>
+      <div class="info-box-desc">Porcentaje histórico de incobrabilidad</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--rojo)">Estimación EDI</div>
+      <div class="info-box-value" style="color:var(--rojo)">$170.000</div>
+      <div class="info-box-desc">$8.500.000 × 2% = $170.000</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--verde)">CxC Valor Neto</div>
+      <div class="info-box-value" style="color:var(--verde)">$8.330.000</div>
+      <div class="info-box-desc">$8.500.000 − $170.000</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill pill-yellow">CÁLCULO</span> Verificación numérica</div>
+    <table class="calc-table">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Saldo Cuentas por Cobrar al 31-dic</td>
+          <td class="num-col">$8.500.000</td>
+        </tr>
+        <tr>
+          <td>Tasa de incobrabilidad estimada</td>
+          <td class="num-col">× 2,0%</td>
+        </tr>
+        <tr>
+          <td>Estimación de Deudores Incobrables (EDI)</td>
+          <td class="num-col red-txt">$170.000</td>
+        </tr>
+        <tr>
+          <td><strong>CxC Neto en Balance (valor recuperable)</strong></td>
+          <td class="num-col green">$8.330.000</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="alert alert-warning" style="margin-top:12px; margin-bottom:0">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-text"><strong>Verificación:</strong> $8.500.000 × 2% = $170.000 ✓ &nbsp;|&nbsp; $8.500.000 − $170.000 = $8.330.000 ✓</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Asientos Contables</div>
+
+  <!-- Asiento EDI -->
+  <div class="asiento-wrapper">
+    <div class="asiento-label">
+      <span>Asiento de ajuste al 31 de diciembre — Reconocimiento de la EDI</span>
+      <span class="num">Nº 1</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 Gasto por Estimación Deudores Incobrables</div>
+          <div class="debe-col">170.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Provisión para Deudores Incobrables (−CxC)</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">170.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">170.000</span>
+        <span class="total-haber">170.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Ajuste al 31-dic por EDI. Se estima el 2% de las CxC como incobrable según histórico. Valor CxC neto en balance: $8.330.000.</div>
+    </div>
+  </div>
+
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — Gasto por EDI (Pérdida del período)</strong>
+      Se reconoce la pérdida estimada como gasto del período, afectando negativamente el resultado. Principio de prudencia: mejor reconocer hoy que esperar la pérdida efectiva. Reduce la utilidad del ejercicio.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — Provisión EDI (Cuenta Complementaria de Activo)</strong>
+      NO es un pasivo. Es una cuenta que "descuenta" el valor bruto de las CxC en el Balance. Se presenta como: Cuentas por Cobrar $8.500.000 (−) Provisión EDI ($170.000) = <strong>Neto $8.330.000</strong>.
+    </div>
+  </div>
+
+  <!-- Asiento Castigo efectivo -->
+  <div class="asiento-wrapper" style="margin-top:24px">
+    <div class="asiento-label">
+      <span>Asiento de castigo efectivo — Cuando el cliente efectivamente no paga (año siguiente)</span>
+      <span class="num">Nº 2 · Referencia</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 Provisión para Deudores Incobrables</div>
+          <div class="debe-col">50.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Clientes / Cuentas por Cobrar</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">50.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">50.000</span>
+        <span class="total-haber">50.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Castigo definitivo del cliente "Empresa X" que declaró insolvencia. Se imputa contra la provisión ya constituida. No genera nuevo gasto en este período.</div>
+    </div>
+  </div>
+
+  <div class="alert alert-success" style="margin-top:8px">
+    <span class="alert-icon">✅</span>
+    <div class="alert-text">
+      <strong>Clave:</strong> Al castigo <em>no hay gasto nuevo</em> porque ya se reconoció en el período anterior. El gasto se reconoce cuando es probable (principio de devengado + prudencia), no cuando es definitivo.
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  TAB 4 · ARRIENDO                                 -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="tab-arriendo" class="tab-content">
+<div class="page-wrap">
+
+  <div class="topic-header">
+    <div class="topic-icon-box icon-arr">🏢</div>
+    <div>
+      <div class="topic-title">Arriendo Pagado por Adelantado</div>
+      <div class="topic-subtitle">Devengamiento de activo diferido — Cierre al 31 de diciembre</div>
+      <div class="topic-law">Principio de Devengado · NIC 1 / Marco Conceptual IASB</div>
+    </div>
+  </div>
+
+  <div class="nota-ped">
+    <strong>📚 Enfoque Pedagógico</strong>
+    El arriendo pagado por adelantado es un <strong>gasto diferido</strong>: se pagó el dinero, pero el "beneficio" (el uso del espacio) se consume con el tiempo. Al cierre del año hay que reconocer cuántos meses ya se consumieron (gasto devengado) y cuántos quedan pendientes (activo prepagado que se mantiene en el balance).
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill pill-red">CONCEPTO</span> ¿Qué es un Arriendo Adelantado?</div>
+    <p>Cuando una empresa paga un arriendo <strong>por anticipado</strong> por varios meses, ese desembolso <em>no es gasto inmediato</em>. Inicialmente se registra como un <strong>activo diferido</strong> ("Arriendo Pagado por Adelantado"). Mes a mes se va <em>devengando</em>, es decir, transfiriendo al gasto a medida que transcurre el tiempo y se usa el inmueble.</p>
+    <br>
+    <ul>
+      <li><strong>Al pago:</strong> Nace el activo diferido (Prepagado)</li>
+      <li><strong>Al cierre:</strong> Se ajusta reconociendo el gasto por los meses transcurridos</li>
+      <li><strong>En balance:</strong> Solo queda como activo la porción no devengada (meses futuros)</li>
+    </ul>
+  </div>
+
+  <!-- Caso concreto -->
+  <div class="card" style="border-left: 4px solid var(--rojo)">
+    <div class="card-title"><span class="pill pill-red">CASO EJEMPLO</span> Datos del problema</div>
+    <p>La empresa <strong>Comercial Los Andes Ltda.</strong> paga el <strong>1° de junio</strong> un arriendo anual por adelantado de <strong>$12.000.000</strong> por 12 meses (junio año actual a mayo año siguiente). El cierre contable es el <strong>31 de diciembre</strong>.</p>
+    <br>
+    <ul>
+      <li>Arriendo mensual: $12.000.000 ÷ 12 = <strong>$1.000.000/mes</strong></li>
+      <li>Meses devengados al 31-dic: junio, julio, agosto, sept., oct., nov., dic. = <strong>7 meses</strong></li>
+      <li>Meses no devengados (activo): enero, feb., marzo, abril, mayo = <strong>5 meses</strong></li>
+    </ul>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card">
+    <div class="card-title"><span class="pill pill-red">VISUALIZACIÓN</span> Línea de tiempo</div>
+    <div class="timeline">
+      <div class="tl-item active">
+        <div class="tl-date">01 Jun</div>
+        <div class="tl-desc">Pago $12.000.000 — Nace activo diferido</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jun–Dic</div>
+        <div class="tl-desc" style="color:var(--rojo); font-weight:700">7 meses devengados → GASTO</div>
+        <div class="tl-bar bar-devengado"></div>
+        <div class="bar-label bar-dev-label">$7.000.000</div>
+      </div>
+      <div class="tl-item active">
+        <div class="tl-date">31 Dic</div>
+        <div class="tl-desc">Cierre · Ajuste contable</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Ene–May</div>
+        <div class="tl-desc" style="color:var(--azul-acento); font-weight:700">5 meses prepagados → ACTIVO</div>
+        <div class="tl-bar bar-diferido"></div>
+        <div class="bar-label bar-dif-label">$5.000.000</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--azul-acento)">Total Pagado (01 Jun)</div>
+      <div class="info-box-value" style="color:var(--azul-acento)">$12.000.000</div>
+      <div class="info-box-desc">12 meses × $1.000.000</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--rojo)">Gasto Devengado (7 meses)</div>
+      <div class="info-box-value" style="color:var(--rojo)">$7.000.000</div>
+      <div class="info-box-desc">Jun a Dic = 7 × $1.000.000</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--verde)">Activo Remanente (5 meses)</div>
+      <div class="info-box-value" style="color:var(--verde)">$5.000.000</div>
+      <div class="info-box-desc">Ene a May = 5 × $1.000.000</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-label" style="color:var(--amarillo)">Verificación</div>
+      <div class="info-box-value" style="color:var(--amarillo)">$12.000.000</div>
+      <div class="info-box-desc">$7.000.000 + $5.000.000 ✓</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill pill-yellow">CÁLCULO</span> Verificación paso a paso</div>
+    <table class="calc-table">
+      <thead>
+        <tr><th>Elemento</th><th>Cálculo</th><th>Monto</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arriendo mensual</td>
+          <td>$12.000.000 ÷ 12 meses</td>
+          <td class="num-col">$1.000.000</td>
+        </tr>
+        <tr>
+          <td>Meses devengados (Jun→Dic)</td>
+          <td>7 meses × $1.000.000</td>
+          <td class="num-col red-txt">$7.000.000 → GASTO</td>
+        </tr>
+        <tr>
+          <td>Meses no devengados (Ene→May)</td>
+          <td>5 meses × $1.000.000</td>
+          <td class="num-col" style="color:var(--azul-acento)">$5.000.000 → ACTIVO</td>
+        </tr>
+        <tr>
+          <td><strong>Total (verificación)</strong></td>
+          <td>$7.000.000 + $5.000.000</td>
+          <td class="num-col green">$12.000.000 ✓</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-divider">Asientos Contables</div>
+
+  <!-- Asiento 1: Pago -->
+  <div class="asiento-wrapper">
+    <div class="asiento-label">
+      <span>Asiento inicial — 01 de junio · Pago del arriendo adelantado</span>
+      <span class="num">Nº 1</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 Arriendo Pagado por Adelantado (Activo Diferido)</div>
+          <div class="debe-col">12.000.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Banco</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">12.000.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">12.000.000</span>
+        <span class="total-haber">12.000.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Pago arriendo anual por adelantado al arrendador "Inversiones Proa S.A.", período junio año actual – mayo año siguiente. Se activa el desembolso total.</div>
+    </div>
+  </div>
+
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — Arriendo Pagado por Adelantado (Activo Diferido)</strong>
+      Nace un activo: la empresa ya pagó y tiene el derecho de usar el inmueble por 12 meses. El dinero "se transformó" en un derecho a usar un bien, no en un gasto inmediato. Naturaleza: Activo Corriente (si vence en menos de 12 meses) o Activo No Corriente (si supera los 12 meses).
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — Banco</strong>
+      Sale el dinero de la cuenta corriente. El activo "Banco" disminuye pero se transforma en otro activo ("Arriendo Adelantado"), no en gasto.
+    </div>
+  </div>
+
+  <!-- Asiento 2: Ajuste al 31-dic -->
+  <div class="asiento-wrapper" style="margin-top:24px">
+    <div class="asiento-label">
+      <span>Asiento de ajuste — 31 de diciembre · Devengamiento de los 7 meses consumidos</span>
+      <span class="num">Nº 2 · CLAVE</span>
+    </div>
+    <div class="asiento">
+      <div class="asiento-header">
+        <span>Cuenta</span>
+        <span>Debe $</span>
+        <span>Haber $</span>
+      </div>
+      <div class="asiento-body">
+        <div class="asiento-row debe">
+          <div class="cuenta">📥 Gasto Arriendo (Resultado)</div>
+          <div class="debe-col">7.000.000</div>
+          <div class="vacio">—</div>
+        </div>
+        <div class="asiento-row haber">
+          <div class="cuenta">📤 Arriendo Pagado por Adelantado (Activo Diferido)</div>
+          <div class="vacio">—</div>
+          <div class="haber-col">7.000.000</div>
+        </div>
+      </div>
+      <div class="asiento-footer">
+        <span>TOTALES</span>
+        <span class="total-debe">7.000.000</span>
+        <span class="total-haber">7.000.000</span>
+      </div>
+      <div class="asiento-glosa">Glosa: Ajuste al 31-dic. Devengamiento de arriendo correspondiente a 7 meses (jun-dic). $12.000.000 ÷ 12 × 7 = $7.000.000. Remanente activo en balance: $5.000.000 (5 meses, ene-may año siguiente).</div>
+    </div>
+  </div>
+
+  <div class="explain-row explain-debe">
+    <span class="explain-icon">⬆️</span>
+    <div class="explain-text">
+      <strong>DEBE — Gasto Arriendo</strong>
+      Se reconoce el gasto por los 7 meses efectivamente transcurridos (jun a dic). El Principio de Devengado exige reconocer el gasto en el período en que se consume el beneficio, independiente de cuándo se pagó.
+    </div>
+  </div>
+  <div class="explain-row explain-haber">
+    <span class="explain-icon">⬇️</span>
+    <div class="explain-text">
+      <strong>HABER — Arriendo Pagado por Adelantado (se reduce el activo)</strong>
+      El activo disminuye en la parte ya consumida: $7.000.000. Lo que queda en el balance como activo es solo la porción futura: $12.000.000 − $7.000.000 = <strong>$5.000.000</strong> (5 meses restantes).
+    </div>
+  </div>
+
+  <div class="alert alert-success" style="margin-top:8px">
+    <span class="alert-icon">✅</span>
+    <div class="alert-text">
+      <strong>Presentación en el Balance al 31-dic:</strong><br>
+      Activos Corrientes: Arriendo Pagado por Adelantado = <strong>$5.000.000</strong> (5 meses × $1.000.000)<br>
+      Estado de Resultados: Gasto Arriendo = <strong>$7.000.000</strong> (7 meses × $1.000.000)
+    </div>
+  </div>
+
+  <div class="alert alert-warning" style="margin-top:12px">
+    <span class="alert-icon">⚠️</span>
+    <div class="alert-text">
+      <strong>Error frecuente:</strong> Confundir el devengamiento. Recuerda siempre contar desde la fecha de inicio del contrato hasta el 31-dic (inclusive). El 1° de junio es el día 1 del primer mes, por lo tanto junio SÍ se cuenta: jun=1, jul=2, ago=3, sep=4, oct=5, nov=6, dic=7 → <strong>7 meses devengados</strong>.
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  TAB 5 · EXAMEN                                   -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="tab-examen" class="tab-content">
+<div class="page-wrap">
+
+  <div class="exam-header-box">
+    <h2>📝 Examen de Ajustes Contables</h2>
+    <p>Pon a prueba tus conocimientos sobre IVA, PPM, EDI y Arriendo por Adelantado</p>
+    <div class="exam-meta">
+      <div class="exam-meta-item">
+        <span class="exam-meta-label">Preguntas</span>
+        <span class="exam-meta-value" id="total-q">20</span>
+      </div>
+      <div class="exam-meta-item">
+        <span class="exam-meta-label">Correctas</span>
+        <span class="exam-meta-value" id="correct-count" style="color:#5EC99A">0</span>
+      </div>
+      <div class="exam-meta-item">
+        <span class="exam-meta-label">Respondidas</span>
+        <span class="exam-meta-value" id="answered-count" style="color:#8BAFC8">0</span>
+      </div>
+    </div>
+    <div class="exam-progress-bar-wrap">
+      <div class="exam-progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div class="exam-result-box" id="result-box">
+    <div class="result-label">Resultado Final</div>
+    <div class="result-score" id="result-score">0/20</div>
+    <div class="result-msg" id="result-msg">—</div>
+    <div class="result-detail">
+      <div>
+        <span id="r-correct" style="color:#5EC99A">0</span>
+        <p>Correctas</p>
+      </div>
+      <div>
+        <span id="r-wrong" style="color:#FF8585">0</span>
+        <p>Incorrectas</p>
+      </div>
+      <div>
+        <span id="r-pct" style="color:#8BAFC8">0%</span>
+        <p>Nota</p>
+      </div>
+    </div>
+    <button class="btn-restart" onclick="restartExam()">🔄 Volver a intentar</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SCRIPTS -->
+<!-- ══════════════════════════════════════════════════ -->
+<script>
+/* ── Tab switching ── */
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+/* ── Questions data ── */
+const questions = [
+  /* ─── IVA (5 preguntas) ─── */
+  {
+    tema: 'IVA', color: '#1D6FA4', bg: '#E8F0FB',
+    text: 'Una empresa tiene IVA Débito Fiscal de $3.800.000 e IVA Crédito Fiscal de $2.100.000. ¿Cuál es el monto de IVA por Pagar al SII?',
+    opts: ['$5.900.000', '$3.800.000', '$1.700.000', '$2.100.000'],
+    correct: 2,
+    feedback: '✅ Correcto. IVA por Pagar = IVA Débito − IVA Crédito = $3.800.000 − $2.100.000 = $1.700.000.',
+    wrong_fb: 'El IVA por Pagar se calcula como Débito Fiscal menos Crédito Fiscal: $3.800.000 − $2.100.000 = $1.700.000.'
+  },
+  {
+    tema: 'IVA', color: '#1D6FA4', bg: '#E8F0FB',
+    text: 'En el asiento de determinación del IVA mensual (compensación), ¿en qué columna se registra el IVA Débito Fiscal?',
+    opts: ['En el Haber, porque es un pasivo que aumenta', 'En el Debe, porque se está cancelando (saldando) el pasivo', 'En el Debe, porque es un gasto del período', 'En el Haber, porque es un ingreso'],
+    correct: 1,
+    feedback: '✅ Correcto. Al compensar, el IVA Débito (pasivo) se carga al Debe para cancelar su saldo, igual que cualquier pasivo que se extingue.',
+    wrong_fb: 'En el asiento de compensación se salda el IVA Débito (pasivo) llevándolo al Debe. Al nacer, el débito va al Haber; al saldarse, va al Debe.'
+  },
+  {
+    tema: 'IVA', color: '#1D6FA4', bg: '#E8F0FB',
+    text: 'Si el IVA Crédito Fiscal supera al IVA Débito Fiscal en un mes, ¿qué cuenta nace?',
+    opts: ['IVA por Pagar', 'IVA Gasto', 'Remanente Crédito Fiscal (Activo)', 'IVA Pérdida del ejercicio'],
+    correct: 2,
+    feedback: '✅ Correcto. Cuando el Crédito supera al Débito, el exceso es un Remanente Crédito Fiscal, cuenta de activo que se arrastra al mes siguiente.',
+    wrong_fb: 'Cuando Crédito > Débito no hay impuesto a pagar; el remanente es un activo que se imputa en los meses siguientes.'
+  },
+  {
+    tema: 'IVA', color: '#1D6FA4', bg: '#E8F0FB',
+    text: 'Ventas netas del mes: $6.300.000. Compras netas del mes: $4.200.000. Tasa IVA: 19%. ¿Cuál es el IVA Débito Fiscal?',
+    opts: ['$798.000', '$1.197.000', '$399.000', '$1.596.000'],
+    correct: 1,
+    feedback: '✅ Correcto. IVA Débito = $6.300.000 × 19% = $1.197.000. El IVA se aplica solo sobre las ventas para calcular el débito.',
+    wrong_fb: 'IVA Débito Fiscal = Ventas Netas × 19% = $6.300.000 × 0,19 = $1.197.000.'
+  },
+  {
+    tema: 'IVA', color: '#1D6FA4', bg: '#E8F0FB',
+    text: 'En el Balance General, ¿en qué sección aparece la cuenta "IVA por Pagar"?',
+    opts: ['Activo Corriente', 'Activo No Corriente', 'Pasivo Corriente', 'Patrimonio'],
+    correct: 2,
+    feedback: '✅ Correcto. IVA por Pagar es una obligación de corto plazo con el SII (vence el día 12 del mes siguiente) → Pasivo Corriente.',
+    wrong_fb: 'El IVA por Pagar es una deuda de corto plazo con el Fisco → se clasifica en el Pasivo Corriente del Balance.'
+  },
+  /* ─── PPM (5 preguntas) ─── */
+  {
+    tema: 'PPM', color: '#117A5C', bg: '#E6F4EF',
+    text: 'Los ingresos brutos del mes son $15.000.000 y la tasa PPM es 1,5%. ¿Cuál es el PPM a pagar?',
+    opts: ['$15.000', '$150.000', '$225.000', '$1.500.000'],
+    correct: 2,
+    feedback: '✅ Correcto. PPM = $15.000.000 × 1,5% = $225.000.',
+    wrong_fb: 'PPM = Ingresos Brutos × Tasa = $15.000.000 × 0,015 = $225.000.'
+  },
+  {
+    tema: 'PPM', color: '#117A5C', bg: '#E6F4EF',
+    text: '¿En qué sección del Balance clasifica la cuenta "PPM" mientras no se imputa al impuesto anual?',
+    opts: ['Pasivo No Corriente', 'Activo Corriente', 'Patrimonio', 'Pasivo Corriente'],
+    correct: 1,
+    feedback: '✅ Correcto. Los PPM son anticipos pagados al Fisco → son un derecho de recuperación → Activo Corriente.',
+    wrong_fb: 'El PPM es un anticipo que la empresa tiene como crédito contra el Fisco, por lo tanto es un Activo Corriente (no un gasto ni un pasivo).'
+  },
+  {
+    tema: 'PPM', color: '#117A5C', bg: '#E6F4EF',
+    text: 'Al registrar el PPM mensual, ¿qué cuenta va al Haber?',
+    opts: ['PPM (Activo Corriente)', 'Gasto PPM', 'Banco', 'Impuesto Renta por Pagar'],
+    correct: 2,
+    feedback: '✅ Correcto. El PPM se paga desde el banco → Banco va al Haber (disminuye activo). La contrapartida al Debe es la cuenta PPM (activo).',
+    wrong_fb: 'Al pagar el PPM, el dinero sale del Banco → Banco al Haber. Se debita la cuenta PPM (activo que nace).'
+  },
+  {
+    tema: 'PPM', color: '#117A5C', bg: '#E6F4EF',
+    text: 'Si al cierre de año el PPM acumulado es mayor al Impuesto a la Renta definitivo, ¿qué ocurre?',
+    opts: ['La empresa paga la diferencia en abril', 'El SII devuelve el excedente a la empresa', 'El exceso se pierde', 'Se transforma en deuda tributaria'],
+    correct: 1,
+    feedback: '✅ Correcto. Si PPM > Impuesto definitivo, el SII debe devolver el exceso. La empresa tiene un crédito a favor.',
+    wrong_fb: 'Cuando los PPM superan el impuesto definitivo, el SII devuelve la diferencia. El Formulario 22 de abril lo determina.'
+  },
+  {
+    tema: 'PPM', color: '#117A5C', bg: '#E6F4EF',
+    text: '¿En qué formulario y cuándo se pagan los PPM mensuales en Chile?',
+    opts: ['F22 en abril de cada año', 'F29 hasta el día 12 del mes siguiente', 'F50 hasta el día 20', 'F29 hasta el día 30 del mismo mes'],
+    correct: 1,
+    feedback: '✅ Correcto. Los PPM se declaran y pagan en el Formulario 29 (F29) hasta el día 12 del mes siguiente, junto con el IVA.',
+    wrong_fb: 'Los PPM se pagan en el Formulario 29 (F29) hasta el día 12 del mes siguiente, junto con el IVA mensual.'
+  },
+  /* ─── EDI (5 preguntas) ─── */
+  {
+    tema: 'EDI', color: '#C67E00', bg: '#FFF8E7',
+    text: 'Las Cuentas por Cobrar al 31-dic son $10.000.000 y la tasa EDI es 3%. ¿Cuál es el monto de la Estimación de Deudores Incobrables?',
+    opts: ['$33.333', '$300.000', '$3.000.000', '$10.300.000'],
+    correct: 1,
+    feedback: '✅ Correcto. EDI = $10.000.000 × 3% = $300.000.',
+    wrong_fb: 'EDI = CxC × Tasa = $10.000.000 × 3% = $300.000.'
+  },
+  {
+    tema: 'EDI', color: '#C67E00', bg: '#FFF8E7',
+    text: '¿Cuál es la naturaleza contable de la cuenta "Provisión para Deudores Incobrables"?',
+    opts: ['Pasivo Corriente', 'Activo Corriente', 'Cuenta complementaria de activo (acreedora)', 'Cuenta de resultado positivo'],
+    correct: 2,
+    feedback: '✅ Correcto. La Provisión EDI es una cuenta complementaria de activo: tiene saldo acreedor y resta al valor bruto de las CxC en el Balance.',
+    wrong_fb: 'La Provisión EDI NO es un pasivo. Es una cuenta de naturaleza acreedora que se resta al valor bruto de las CxC para mostrar el valor neto realizable.'
+  },
+  {
+    tema: 'EDI', color: '#C67E00', bg: '#FFF8E7',
+    text: 'En el asiento de ajuste por EDI al 31-dic, ¿cuál es el asiento correcto?',
+    opts: [
+      'Debe: CxC / Haber: Gasto EDI',
+      'Debe: Gasto EDI / Haber: Provisión EDI',
+      'Debe: Provisión EDI / Haber: Banco',
+      'Debe: Banco / Haber: Gasto EDI'
+    ],
+    correct: 1,
+    feedback: '✅ Correcto. Se debita el Gasto EDI (resultado negativo) y se acredita la Provisión EDI (cuenta complementaria de activo).',
+    wrong_fb: 'El asiento EDI es: Debe "Gasto EDI" / Haber "Provisión EDI". El gasto reconoce la pérdida estimada y la provisión reduce el valor neto de las CxC.'
+  },
+  {
+    tema: 'EDI', color: '#C67E00', bg: '#FFF8E7',
+    text: 'Si CxC brutas son $5.000.000 y la Provisión EDI acumulada es $120.000, ¿cuánto muestran las CxC en el Balance?',
+    opts: ['$5.120.000', '$5.000.000', '$4.880.000', '$120.000'],
+    correct: 2,
+    feedback: '✅ Correcto. CxC neto = $5.000.000 − $120.000 = $4.880.000. La provisión resta el valor bruto para mostrar el valor recuperable real.',
+    wrong_fb: 'Las CxC se presentan netas: Bruto $5.000.000 − Provisión $120.000 = Neto $4.880.000.'
+  },
+  {
+    tema: 'EDI', color: '#C67E00', bg: '#FFF8E7',
+    text: 'Cuando se castiga definitivamente un cliente incobrable contra la Provisión ya constituida, ¿se reconoce un nuevo gasto?',
+    opts: ['Sí, siempre se registra un nuevo gasto al castigar', 'No, el gasto ya se reconoció cuando se constituyó la provisión', 'Sí, pero solo si el monto supera la provisión', 'No aplica; el castigo no requiere asiento contable'],
+    correct: 1,
+    feedback: '✅ Correcto. El gasto se reconoció al crear la provisión. Al castigar se debita la Provisión y se acredita la CxC: no nace nuevo gasto.',
+    wrong_fb: 'El castigo definitivo se registra contra la Provisión ya constituida. El gasto fue reconocido en el período anterior. Solo hay gasto adicional si el monto castigo supera la provisión disponible.'
+  },
+  /* ─── ARRIENDO (5 preguntas) ─── */
+  {
+    tema: 'ARRIENDO', color: '#B22222', bg: '#FDF0F0',
+    text: 'Se paga el 1° de junio un arriendo por adelantado de $18.000.000 por 12 meses. Al 31 de diciembre, ¿cuánto es el Gasto Arriendo del período?',
+    opts: ['$18.000.000', '$10.500.000', '$7.500.000', '$1.500.000'],
+    correct: 2,
+    feedback: '✅ Correcto. Mensual = $18.000.000 ÷ 12 = $1.500.000. Meses jun→dic = 7. Gasto = 7 × $1.500.000 = $10.500.000. Espera, revisar: $18.000.000 ÷ 12 = $1.500.000 × 7 = $10.500.000. La opción C ($7.500.000) sería 5 meses × $1.500.000 (el activo remanente). Correcto: Gasto = $10.500.000.',
+    wrong_fb: 'Mensual = $18.000.000 ÷ 12 = $1.500.000. Meses devengados jun→dic = 7. Gasto = 7 × $1.500.000 = $10.500.000.'
+  },
+  {
+    tema: 'ARRIENDO', color: '#B22222', bg: '#FDF0F0',
+    text: 'Se paga el 1° de junio un arriendo anual de $12.000.000. ¿Qué saldo tiene la cuenta "Arriendo Pagado por Adelantado" en el Balance al 31 de diciembre?',
+    opts: ['$12.000.000', '$7.000.000', '$1.000.000', '$5.000.000'],
+    correct: 3,
+    feedback: '✅ Correcto. Mensual = $1.000.000. Devengados jun→dic = 7 meses = $7.000.000. Remanente activo = $12.000.000 − $7.000.000 = $5.000.000 (5 meses restantes: ene-may).',
+    wrong_fb: 'Al 31-dic: 7 meses devengados ($7.000.000 → gasto). Quedan 5 meses como activo: $12.000.000 − $7.000.000 = $5.000.000.'
+  },
+  {
+    tema: 'ARRIENDO', color: '#B22222', bg: '#FDF0F0',
+    text: '¿En qué fecha se registra el asiento inicial de activación del arriendo pagado por adelantado?',
+    opts: ['31 de diciembre', '1° de junio (al momento del pago)', 'Al cierre de cada mes', 'En abril del año siguiente'],
+    correct: 1,
+    feedback: '✅ Correcto. El asiento inicial (Debe: Arriendo Adelantado / Haber: Banco) se registra el 1° de junio, al momento del desembolso.',
+    wrong_fb: 'El asiento de activación se registra al momento del pago (1° de junio). El ajuste de devengamiento va al cierre (31-dic).'
+  },
+  {
+    tema: 'ARRIENDO', color: '#B22222', bg: '#FDF0F0',
+    text: 'En el asiento de ajuste al 31-dic por el devengamiento del arriendo, ¿qué va al Haber?',
+    opts: ['Gasto Arriendo', 'Banco', 'Arriendo Pagado por Adelantado (se reduce el activo)', 'IVA por Pagar'],
+    correct: 2,
+    feedback: '✅ Correcto. Al devengar, el activo diferido disminuye → va al Haber. La contrapartida es el Gasto Arriendo al Debe.',
+    wrong_fb: 'En el ajuste: Debe "Gasto Arriendo" / Haber "Arriendo Pagado por Adelantado". El activo diferido disminuye (Haber) y nace el gasto (Debe).'
+  },
+  {
+    tema: 'ARRIENDO', color: '#B22222', bg: '#FDF0F0',
+    text: 'Se paga el 1° de agosto un arriendo de $9.600.000 por 12 meses. Cierre 31-dic. ¿Cuánto es el Gasto Arriendo del período y cuánto el activo remanente?',
+    opts: [
+      'Gasto $4.800.000 / Activo $4.800.000',
+      'Gasto $4.000.000 / Activo $5.600.000',
+      'Gasto $3.200.000 / Activo $6.400.000',
+      'Gasto $9.600.000 / Activo $0'
+    ],
+    correct: 1,
+    feedback: '✅ Correcto. Mensual = $9.600.000 ÷ 12 = $800.000. Meses devengados ago→dic = 5. Gasto = 5 × $800.000 = $4.000.000. Remanente = 7 × $800.000 = $5.600.000. Verificación: $4.000.000 + $5.600.000 = $9.600.000 ✓',
+    wrong_fb: 'Mensual = $9.600.000 ÷ 12 = $800.000. Desde agosto a diciembre = 5 meses. Gasto = $4.000.000. Activo remanente = $5.600.000 (7 meses restantes: ene-jul).'
+  }
+];
+
+// Fix Q17 - re-verify
+questions[15].opts = ['$18.000.000', '$10.500.000', '$7.500.000', '$1.500.000'];
+questions[15].correct = 1;
+questions[15].feedback = '✅ Correcto. Mensual = $18.000.000 ÷ 12 = $1.500.000. Meses jun→dic = 7. Gasto = 7 × $1.500.000 = $10.500.000.';
+questions[15].wrong_fb = 'Mensual = $18.000.000 ÷ 12 = $1.500.000. Meses devengados (jun→dic) = 7. Gasto = 7 × $1.500.000 = $10.500.000.';
+
+/* ── State ── */
+let answered = 0;
+let correct = 0;
+const userAnswers = new Array(questions.length).fill(null);
+
+/* ── Build questions ── */
+function buildQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  answered = 0; correct = 0;
+  userAnswers.fill(null);
+  updateCounts();
+
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'qcard-' + qi;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const optsHtml = q.opts.map((opt, oi) => `
+      <div class="q-opt" id="opt-${qi}-${oi}" onclick="selectAnswer(${qi}, ${oi})">
+        <span class="opt-letter">${letters[oi]}</span>
+        <span>${opt}</span>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">P${String(qi+1).padStart(2,'0')}</span>
+        <span class="q-tema" style="background:${q.bg}; color:${q.color}">${q.tema}</span>
+        <div class="q-text">${q.text}</div>
+      </div>
+      <div class="q-options">${optsHtml}</div>
+      <div class="q-feedback" id="fb-${qi}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qi, oi) {
+  if (userAnswers[qi] !== null) return;
+  userAnswers[qi] = oi;
+  answered++;
+
+  const q = questions[qi];
+  const isCorrect = oi === q.correct;
+  if (isCorrect) correct++;
+
+  const card = document.getElementById('qcard-' + qi);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  const opts = card.querySelectorAll('.q-opt');
+  opts.forEach((opt, idx) => {
+    opt.classList.add('disabled');
+    if (idx === q.correct) opt.classList.add('show-correct');
+  });
+  if (!isCorrect) opts[oi].classList.add('selected-wrong');
+  else opts[oi].classList.add('selected-correct');
+
+  const fb = document.getElementById('fb-' + qi);
+  fb.className = 'q-feedback visible ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
+  const mainFb = isCorrect ? q.feedback : `❌ Incorrecto.`;
+  const expFb = isCorrect ? '' : `<div class="explanation">💡 ${q.wrong_fb}</div>`;
+  fb.innerHTML = `<strong>${mainFb}</strong>${expFb}`;
+
+  updateCounts();
+  if (answered === questions.length) showResult();
+}
+
+function updateCounts() {
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('answered-count').textContent = answered;
+  const pct = questions.length > 0 ? (answered / questions.length) * 100 : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function showResult() {
+  const resultBox = document.getElementById('result-box');
+  resultBox.classList.add('visible');
+  const pct = Math.round((correct / questions.length) * 100);
+  document.getElementById('result-score').textContent = correct + '/' + questions.length;
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-wrong').textContent = questions.length - correct;
+  document.getElementById('r-pct').textContent = pct + '%';
+
+  let msg = '';
+  if (pct >= 90) msg = '🏆 Excelente — Dominas los ajustes contables con solidez.';
+  else if (pct >= 70) msg = '✅ Bien — Comprensión sólida, repasa los conceptos con errores.';
+  else if (pct >= 50) msg = '📖 Regular — Te recomendamos repasar los temas con más detalle.';
+  else msg = '📚 Necesitas reforzar — Vuelve a las pestañas de contenido y estudia los asientos.';
+  document.getElementById('result-msg').textContent = msg;
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function restartExam() {
+  document.getElementById('result-box').classList.remove('visible');
+  buildQuestions();
+  window.scrollTo({ top: document.getElementById('tab-examen').offsetTop, behavior: 'smooth' });
+}
+
+/* Init */
+buildQuestions();
+</script>
+</body>
+</html>
